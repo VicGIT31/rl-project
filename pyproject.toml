@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-trading"
+version = "0.1.0"
+description = "A PPO reinforcement learning agent for algorithmic trading, built from scratch in PyTorch."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "VicGIT31" }]
+keywords = ["reinforcement-learning", "ppo", "trading", "pytorch", "quantitative-finance"]
+dependencies = [
+    "torch>=2.0",
+    "gymnasium>=0.29",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "black>=23.0"]
+
+[project.scripts]
+rl-train = "rl_trading.train:main"
+rl-dashboard = "rl_trading.dashboard:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
